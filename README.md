@@ -1,13 +1,19 @@
-# ShopDark — Full-Stack MERN E-Commerce Application
+# Maison Pétale — Floral Boutique & Botanical Gifts (MERN)
 
-A beginner-friendly, hardened full-stack E-Commerce web application built with **React 19 + Vite + React Router v7** on the frontend and **Node.js + Express + MongoDB (Mongoose)** on the backend.
+A full-stack E-Commerce web application for a luxury floral boutique and botanical gift studio, built with **React 19 + Vite + React Router v7** on the frontend and **Node.js + Express 5 + MongoDB (Mongoose 9)** on the backend.
+
+## Design & Aesthetic
+
+- **Editorial Floral Palette:** Warm ivory (`#faf6f2`, `#fffdfb`), blush pink (`#f3d5de`), dusty rose (`#c27d89`), sage green (`#7d937b`), and deep burgundy (`#6b2737`).
+- **Typography:** `Cormorant Garamond` for serif editorial headings paired with `Plus Jakarta Sans` for UI clarity.
+- **Interface Highlights:** Frosted ivory navigation bar with botanical crest, split-screen editorial authentication showcase, hero floral collage banner, clickable category pill bar, rounded `4:4.2` product cards with hover zoom and low-stock indicators, and a two-column product detail modal.
 
 ## Tech Stack
 
-- **Frontend:** React 19 (JSX), Vite, `react-router-dom` v7, Context API (`AuthContext`, `CartContext`, `ToastContext`), native `fetch()`, plain CSS
+- **Frontend:** React 19 (JSX), Vite 8, `react-router-dom` v7, Context API (`AuthContext`, `CartContext`, `ToastContext`), native `fetch()`, plain CSS
 - **Backend:** Node.js, Express 5, Mongoose 9, JWT (`jsonwebtoken`), `bcryptjs`, `multer`, `express-validator`, `helmet`, `express-rate-limit`
 - **Database:** MongoDB
-- **Testing:** Jest, Supertest, `mongodb-memory-server`
+- **Testing & Quality:** Jest, Supertest, `mongodb-memory-server`, `oxlint`
 
 ## Folder Structure
 
@@ -17,17 +23,19 @@ A beginner-friendly, hardened full-stack E-Commerce web application built with *
 │   ├── models/            # User.js, Product.js, Cart.js, Order.js
 │   ├── routes/            # auth.js, products.js, cart.js, orders.js, admin.js
 │   ├── tests/             # api.test.js (Jest + Supertest integration tests)
-│   ├── uploads/           # Uploaded avatars & product images
+│   ├── uploads/           # Product photography, floral SVGs & uploaded avatars
 │   ├── .env.example
-│   ├── seed.js            # Idempotent database seeder (--reset supported)
+│   ├── seed.js            # Idempotent floral catalog seeder (--reset supported)
 │   └── server.js
 ├── frontend/
+│   ├── public/            # Hero collage floral imagery (hero-bouquet.jpg, hero-hatbox.jpg, hero-centerpiece.jpg)
 │   ├── src/
-│   │   ├── components/    # Navbar.jsx, ErrorBoundary.jsx
+│   │   ├── components/    # Navbar.jsx, FloralCrest.jsx, ErrorBoundary.jsx
 │   │   ├── context/       # AuthContext.jsx, CartContext.jsx, ToastContext.jsx
 │   │   ├── pages/
 │   │   │   ├── auth/      # Login.jsx, SignUp.jsx
-│   │   │   └── features/  # Products.jsx, Cart.jsx, Checkout.jsx, OrderConfirmation.jsx, Orders.jsx, Profile.jsx, AdminPanel.jsx
+│   │   │   ├── features/  # Products.jsx, Cart.jsx, Checkout.jsx, OrderConfirmation.jsx, Orders.jsx, Profile.jsx, AdminPanel.jsx
+│   │   │   └── NotFound.jsx
 │   │   ├── utils/         # validators.js
 │   │   ├── api.js         # Centralized fetch wrapper + token expiry handling
 │   │   ├── App.jsx
@@ -58,11 +66,11 @@ npm --prefix backend install
 npm --prefix frontend install
 ```
 
-### 4. Seed Sample Data
-Creates an admin, a demo user, and 12 sample products across 4 categories (`Electronics`, `Clothing`, `Books`, `Home`):
+### 4. Seed Floral Catalog Data
+Creates an admin, a demo customer, and **12 curated floral products** across **8 boutique categories** (`Fresh Bouquets`, `Custom Arrangements`, `Preserved Flowers`, `Dried Flowers`, `Floral Hampers`, `Gift Boxes`, `Vases`, `Wedding & Event`):
 ```powershell
 npm run seed
-# To wipe existing data and re-seed:
+# To wipe existing data and re-seed from scratch:
 npm --prefix backend run seed -- --reset
 ```
 
@@ -84,8 +92,8 @@ npm run build     # Frontend production build
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| Admin | `admin@example.com` | `Admin@123` |
-| Customer | `user@example.com` | `User@1234` |
+| Admin (`Atelier Curator`) | `admin@example.com` | `Admin@123` |
+| Customer (`Clara Laurent`) | `user@example.com` | `User@1234` |
 
 ## API Endpoints
 
@@ -118,15 +126,8 @@ npm run build     # Frontend production build
 
 ## Feature Checklist (5 Modules)
 
-- **Module 1 – User Authentication:** Registration with strength validation, login with JWT + bcrypt, normalized email uniqueness, rate limiting, logout clearing all state.
-- **Module 2 – User Profile Management:** View profile, edit name/bio, upload avatar, change password with current-password verification, manage saved delivery addresses.
-- **Module 3 – Product Management:** Responsive 4→3→2→1 product grid, debounced search, dynamic category filter, min/max price filter, price sort, pagination, product details modal (`Esc` to close), admin CRUD.
-- **Module 4 – Shopping Cart:** Per-user MongoDB cart, add/update/remove with stock limits, deleted/out-of-stock flags, live navbar badge, subtotal/item count summary.
-- **Module 5 – Order Processing:** Customer & saved-address checkout, server-side price & stock verification, order confirmation page (`/orders/:id/confirmation`), order history with status timeline, owner cancellation, admin order status workflow.
-
-## Screenshots
-
-- `[Placeholder: Products Catalog & Filters]`
-- `[Placeholder: Shopping Cart & Checkout]`
-- `[Placeholder: Order History & Status Timeline]`
-- `[Placeholder: Admin Dashboard & Management]`
+- **Module 1 – User Authentication:** Split-screen editorial login/signup, password strength indicator, JWT + bcrypt authentication, normalized email uniqueness, rate limiting, and clean logout state clearing.
+- **Module 2 – User Profile Management:** View profile, edit name/bio, upload avatar, change password with current-password verification, and manage saved delivery addresses.
+- **Module 3 – Floral Boutique Catalog:** Editorial hero collage, quick category pill bar, responsive 4→3→2→1 product grid, debounced search, min/max price filter, price sort, pagination, two-column product details modal (`Esc` to close), and admin CRUD.
+- **Module 4 – Bouquet Bag (Shopping Cart):** Per-user MongoDB cart, add/update/remove with stock limits, unavailable/out-of-stock guards, live navbar badge, and subtotal/item count summary.
+- **Module 5 – Order Processing:** Customer & saved-address checkout, server-side price & atomic stock verification, order confirmation page (`/orders/:id/confirmation`), order history with status timeline, owner cancellation, and admin order status workflow.
