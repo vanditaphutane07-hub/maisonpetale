@@ -1,0 +1,111 @@
+:root {
+  /* Editorial Floral Palette: Blush Pink, Dusty Rose, Sage Green, Ivory & Burgundy */
+  --ivory: #faf6f2;
+  --ivory-pure: #fffdfb;
+  --ivory-soft: #f4ece6;
+  --blush: #f3d5de;
+  --blush-soft: #faedf1;
+  --dusty-rose: #c27d89;
+  --dusty-rose-dark: #a6626f;
+  --sage: #7d937b;
+  --sage-deep: #556b54;
+  --sage-bg: rgba(125, 147, 123, 0.14);
+  --burgundy: #6b2737;
+  --burgundy-hover: #531b29;
+  --burgundy-soft: rgba(107, 39, 55, 0.08);
+
+  --bg: var(--ivory);
+  --surface: var(--ivory-pure);
+  --surface-muted: var(--ivory-soft);
+  --text: #6b575e;
+  --text-h: #2c1d22;
+  --border: #eadcd5;
+  --border-strong: #dcc6bd;
+  --code-bg: #f4ece6;
+
+  --accent: var(--dusty-rose);
+  --accent-strong: var(--burgundy);
+  --accent-bg: rgba(194, 125, 137, 0.14);
+  --accent-border: rgba(194, 125, 137, 0.45);
+
+  --shadow-sm: 0 4px 16px rgba(92, 52, 64, 0.05);
+  --shadow: 0 12px 32px -6px rgba(92, 52, 64, 0.08), 0 4px 12px -2px rgba(92, 52, 64, 0.04);
+  --shadow-lg: 0 24px 48px -12px rgba(83, 27, 41, 0.14);
+
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 16px/155% var(--sans);
+  letter-spacing: 0.01em;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(243, 213, 222, 0.35) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(125, 147, 123, 0.13) 0%, transparent 38%),
+    radial-gradient(circle at 50% 90%, rgba(243, 213, 222, 0.25) 0%, transparent 45%);
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--heading);
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+h1 {
+  font-size: 42px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 30px;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: var(--burgundy);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+}
